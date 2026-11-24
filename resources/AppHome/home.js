@@ -5,10 +5,17 @@ export default function HomeScreen({ navigation }) {
     <View style={styles.container}>
       <Text>Home Page</Text>
       <Button
-        title="Home"
+        title="BACK TO LOGIN"
         onPress={() => navigation.navigate('Landing')}
       />
+
+        <Button
+        title="VIEW PROFILE"
+        onPress={() => navigation.navigate('Profile')}
+      />
     </View>
+    
+    
   );
 }
 

@@ -5,9 +5,16 @@ export default function LoginScreen({ navigation }) {
     <View style={styles.container}>
       <Text>Login Page</Text>
       <Button
-        title="REGISTER"
+        title="LOGIN"
         onPress={() => {
           navigation.navigate('AppHome');
+        }}
+      />
+
+           <Button
+        title="REGISTER"
+        onPress={() => {
+          navigation.navigate('Registration');
         }}
       />
     </View>
