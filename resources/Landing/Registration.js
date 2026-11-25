@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
 import {
   PrimaryButton,
-  OutlineButton,
   BackButton,
   Field,
 } from '../components';
@@ -31,44 +30,40 @@ export default function RegistrationScreen({ navigation }) {
         contentContainerStyle={s.content}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={s.top}>
-          <BackButton onPress={() => navigation.goBack()} />
-          <Text style={s.title}>Create Account</Text>
-          <Text style={s.subtitle}>
-            Fill in your details below to register and access your home dashboard
-          </Text>
+        <BackButton onPress={() => navigation.goBack()} />
+        <Text style={s.title}>Create Account</Text>
+        <Text style={s.subtitle}>
+          Fill in your details below to register and access your home dashboard
+        </Text>
 
-          <Field
-            label="FULL NAME"
-            value={name}
-            onChangeText={setName}
-            autoCapitalize="words"
-            style={s.field}
-          />
-          <Field
-            label="EMAIL ADDRESS"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            style={s.field}
-          />
-          <Field
-            label="PASSWORD"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            style={s.field}
-          />
-        </View>
+        <Field
+          label="FULL NAME"
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="words"
+          style={s.field}
+        />
+        <Field
+          label="EMAIL ADDRESS"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          style={s.field}
+        />
+        <Field
+          label="PASSWORD"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          style={s.field}
+        />
 
-        <View style={s.bottom}>
-          <PrimaryButton title="Submit" onPress={submit} />
-          <OutlineButton
-            title="Back to Login"
-            onPress={() => navigation.goBack()}
-            style={{ marginTop: 9 }}
-          />
-        </View>
+        <PrimaryButton
+          title="Submit"
+          onPress={submit}
+          style={s.submit}
+          textStyle={{ fontSize: 22 }}
+        />
       </ScrollView>
     </SafeAreaView>
   );
@@ -76,8 +71,7 @@ export default function RegistrationScreen({ navigation }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#fff' },
-  content: { flexGrow: 1 },
-  top: { paddingHorizontal: 23, paddingTop: 12 },
+  content: { paddingHorizontal: 23, paddingTop: 12, paddingBottom: 40 },
   title: { fontSize: 30, fontWeight: '700', marginTop: 26, marginLeft: 7 },
   subtitle: {
     fontSize: 14,
@@ -88,10 +82,10 @@ const s = StyleSheet.create({
     marginBottom: 24,
   },
   field: { marginBottom: 14 },
-  bottom: {
-    marginTop: 'auto',
-    paddingHorizontal: 31,
-    paddingTop: 40,
-    paddingBottom: 100,
+  submit: {
+    height: 54,
+    width: 285,
+    alignSelf: 'center',
+    marginTop: 11,
   },
 });

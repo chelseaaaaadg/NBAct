@@ -1,13 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, radius } from '../theme';
-import {
-  PrimaryButton,
-  OutlineButton,
-  BackButton,
-  Avatar,
-} from '../components';
+import { BackButton, Avatar } from '../components';
 import { useUser, initialsOf } from '../UserContext';
 
 export default function ProfileScreen({ navigation }) {
@@ -35,17 +30,12 @@ export default function ProfileScreen({ navigation }) {
         </Text>
       </View>
 
-      <View style={s.bottom}>
-        <PrimaryButton
-          title="Back to Home"
-          onPress={() => navigation.navigate('Home')}
-        />
-        <OutlineButton
-          title="Logout"
-          onPress={() => navigation.navigate('Landing', { screen: 'Login' })}
-          style={{ marginTop: 9 }}
-        />
-      </View>
+      <Pressable
+        onPress={() => navigation.navigate('Landing', { screen: 'Login' })}
+        style={({ pressed }) => [s.logout, pressed && { opacity: 0.85 }]}
+      >
+        <Text style={s.logoutText}>Logout</Text>
+      </Pressable>
     </SafeAreaView>
   );
 }
@@ -60,12 +50,12 @@ const s = StyleSheet.create({
     fontWeight: '700',
     color: '#000',
   },
-  center: { alignItems: 'center', marginTop: 4 },
-  name: { fontSize: 24, fontWeight: '700', color: '#000', marginTop: 12 },
+  center: { alignItems: 'center', marginTop: 57 },
+  name: { fontSize: 24, fontWeight: '700', color: '#000', marginTop: 6 },
   email: { fontSize: 14, fontWeight: '300', color: colors.body, marginTop: 2 },
   card: {
-    marginTop: 32,
-    marginHorizontal: 29,
+    marginTop: 33,
+    marginHorizontal: 23,
     height: 218,
     borderRadius: radius.card,
     borderWidth: 1,
@@ -87,5 +77,16 @@ const s = StyleSheet.create({
     textAlign: 'center',
     marginTop: 10,
   },
-  bottom: { marginTop: 'auto', paddingHorizontal: 31, paddingBottom: 40 },
+  logout: {
+    marginTop: 'auto',
+    marginBottom: 34,
+    alignSelf: 'center',
+    width: 198,
+    height: 47,
+    borderRadius: radius.card,
+    backgroundColor: '#000',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logoutText: { color: '#f5f5f5', fontSize: 22, fontWeight: '700' },
 });

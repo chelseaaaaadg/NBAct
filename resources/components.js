@@ -3,24 +3,28 @@ import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius } from './theme';
 
-export function PrimaryButton({ title, onPress, style }) {
+export function PrimaryButton({ title, onPress, style, textStyle }) {
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [s.btn, s.btnPrimary, pressed && s.pressed, style]}
     >
-      <Text style={[s.btnText, { color: '#fff', fontWeight: '700' }]}>{title}</Text>
+      <Text style={[s.btnText, { color: '#fff', fontWeight: '700' }, textStyle]}>
+        {title}
+      </Text>
     </Pressable>
   );
 }
 
-export function OutlineButton({ title, onPress, style }) {
+export function OutlineButton({ title, onPress, style, textStyle }) {
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [s.btn, s.btnOutline, pressed && s.pressed, style]}
     >
-      <Text style={[s.btnText, { color: '#000', fontWeight: '500' }]}>{title}</Text>
+      <Text style={[s.btnText, { color: '#000', fontWeight: '500' }, textStyle]}>
+        {title}
+      </Text>
     </Pressable>
   );
 }
@@ -60,14 +64,14 @@ export function Avatar({ initials, size = 43, onPress, ring = false }) {
   return onPress ? <Pressable onPress={onPress}>{avatar}</Pressable> : avatar;
 }
 
-export function Field({ label, style, ...props }) {
+export function Field({ label, style, labelStyle, inputStyle, ...props }) {
   return (
     <View style={style}>
-      <Text style={s.fieldLabel}>{label}</Text>
+      <Text style={[s.fieldLabel, labelStyle]}>{label}</Text>
       <TextInput
         placeholderTextColor={colors.label}
         autoCapitalize="none"
-        style={s.input}
+        style={[s.input, inputStyle]}
         {...props}
       />
     </View>
