@@ -123,10 +123,7 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <SafeAreaView style={s.screen}>
-      <ScrollView
-        contentContainerStyle={s.content}
-        keyboardShouldPersistTaps="handled"
-      >
+      <View style={s.fixedContent}>
         <View style={s.header}>
           <View>
             <Text style={s.welcome}>Welcome back,</Text>
@@ -147,7 +144,13 @@ export default function HomeScreen({ navigation }) {
             Manage your profile or return to login anytime.
           </Text>
         </View>
+      </View>
 
+      <ScrollView
+        style={s.scrollArea}
+        contentContainerStyle={s.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={[cardStyle, s.compose]}>
           <View style={s.composeHead}>
             <Text style={s.sectionLabel}>SHARE AN UPDATE</Text>
@@ -201,7 +204,9 @@ export default function HomeScreen({ navigation }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  content: { paddingHorizontal: 23, paddingTop: 16, paddingBottom: 32 },
+  fixedContent: { paddingHorizontal: 23, paddingTop: 16 },
+  scrollArea: { flex: 1 },
+  scrollContent: { paddingHorizontal: 23, paddingBottom: 32 },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
