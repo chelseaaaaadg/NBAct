@@ -14,10 +14,35 @@ import {
   Field,
   cardStyle,
 } from '../components';
+import { loginAPI } from '../api/Login/login';
 
+import { useMutation } from '@tanstack/react-query';
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const { mutate: loginFunction } = useMutation({
+      mutationKey:["login-api"],
+      mutationFn: (data) => loginAPI(data),
+
+      onSuccess: (response) => {
+        console.log('Login successful:', response);
+        //navigation.navigate('AppHome', { screen: 'Home' });
+      },
+      onError: (error) => {
+        // console.log(Object.entries(error));
+        alert(error.response?.data?.message || 'An error occured')
+      },
+    }
+  );
+
+  const handleLogin = () => {
+    if (!email || !password) {
+      alert('Please fill in all fields');
+      return;
+    }
+    loginFunction({ email, password });
+  };
 
   return (
     <SafeAreaView style={s.screen}>
@@ -55,7 +80,7 @@ export default function LoginScreen({ navigation }) {
             />
             <PrimaryButton
               title="Login"
-              onPress={() => navigation.navigate('AppHome', { screen: 'Home' })}
+              onPress={() => handleLogin()}
               style={s.loginBtn}
               textStyle={{ fontSize: 20 }}
             />
