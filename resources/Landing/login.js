@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
 import {
@@ -14,10 +15,61 @@ import {
   Field,
   cardStyle,
 } from '../components';
+import { loginAPI } from '../api/Login/login';
 
-export default function LoginScreen({ navigation }) {
-  const [email, setEmail] = useState('');
+import { useMutation } from '@tanstack/react-query';
+export default function LoginScreen({ navigation, route }) {
+  const [email, setEmail] = useState(route?.params?.email ?? '');
   const [password, setPassword] = useState('');
+
+  const { mutate: loginFunction } = useMutation({
+    mutationKey: ['login-api'],
+    mutationFn: (data) => loginAPI(data),
+    onSuccess: async (response) => {
+      if (!response?.token) {
+        return;
+      }
+      // Store the token in AsyncStorage
+      AsyncStorage.setItem('token', response?.token)
+      .then(() => {
+        console.log('Token stored successfully');
+        navigation.getParent()?.reset({
+          index: 0,
+          routes: [{ name: 'AppHome' }],
+        });
+      })
+      .catch((error) => {
+        console.error('Error storing token:', error);
+      });
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || error.message || 'Login failed');
+    },
+  });
+
+  const handleLogin = () => {
+    if (!email || !password) {
+      alert('Please fill in all fields');
+      return;
+    }
+    loginFunction({ email, password });
+  };
+
+  useEffect(() => {
+  const checkToken = async () => {
+    const token = await AsyncStorage.getItem("token");
+    console.log("Token from AsyncStorage:", token);
+
+    if (token) {
+      navigation.getParent()?.reset({
+        index: 0,
+        routes: [{ name: 'AppHome' }],
+      });
+    }
+  };
+  
+  checkToken();
+}, []);
 
   return (
     <SafeAreaView style={s.screen}>
@@ -55,7 +107,7 @@ export default function LoginScreen({ navigation }) {
             />
             <PrimaryButton
               title="Login"
-              onPress={() => navigation.navigate('AppHome', { screen: 'Home' })}
+              onPress={() => handleLogin()}
               style={s.loginBtn}
               textStyle={{ fontSize: 20 }}
             />

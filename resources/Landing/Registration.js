@@ -8,6 +8,8 @@ import {
   Field,
 } from '../components';
 import { useUser } from '../UserContext';
+import { useMutation } from '@tanstack/react-query';
+import { registerAPI } from '../api/Login/login';
 
 export default function RegistrationScreen({ navigation }) {
   const { setUser } = useUser();
@@ -15,13 +17,33 @@ export default function RegistrationScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+const { mutate: RegisterFunction } = useMutation({
+    mutationKey: ['register-api'],
+    mutationFn: (data) => registerAPI(data),
+    
+    onSuccess: () => {
+      Alert.alert('Account created', 'Please log in with your new account.', [
+        {
+          text: 'OK',
+          onPress: () => navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login', params: { email: email.trim() } }],
+          }),
+        },
+      ]);
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || error.message || 'Registration failed');
+    },
+  });
+
   const submit = () => {
     if (!name.trim() || !email.trim() || !password) {
       Alert.alert('Missing details', 'Please fill in all fields.');
       return;
     }
     setUser({ name: name.trim(), email: email.trim() });
-    navigation.navigate('AppHome', { screen: 'Home' });
+    RegisterFunction({ name: name.trim(), email: email.trim(), password });
   };
 
   return (

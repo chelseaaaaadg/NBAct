@@ -4,9 +4,49 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, radius } from '../theme';
 import { BackButton, Avatar } from '../components';
 import { useUser, initialsOf } from '../UserContext';
+import { useMutation } from '@tanstack/react-query';
+import { logoutAPI } from '../api/Login/login';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function ProfileScreen({ navigation }) {
   const { user } = useUser();
+
+const { mutate: logoutFunction } = useMutation({
+    mutationKey: ['logout-api'],
+    mutationFn: () => logoutAPI(),
+
+    onSuccess: async (response) => {
+      AsyncStorage.removeItem('token')
+      .then(() => {
+        console.log('Token removed successfully');
+        navigation.getParent()?.reset({
+          index: 0,
+          routes: [{ name: 'Landing' }],
+        });
+      })
+      .catch((error) => {
+        console.error('Error removing token:', error);
+      });
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || error.message || 'Login failed');
+      AsyncStorage.removeItem('token')
+      .then(() => {
+        console.log('Token removed successfully');
+        navigation.getParent()?.reset({
+          index: 0,
+          routes: [{ name: 'Landing' }],
+        });
+      })
+      .catch((error) => {
+        console.error('Error removing token:', error);
+      });
+    },
+  });
+
+  const handleLogout = async () => {
+    logoutFunction();
+  };
 
   return (
     <SafeAreaView style={s.screen}>
@@ -31,7 +71,7 @@ export default function ProfileScreen({ navigation }) {
       </View>
 
       <Pressable
-        onPress={() => navigation.navigate('Landing', { screen: 'Login' })}
+        onPress={() => handleLogout()}
         style={({ pressed }) => [s.logout, pressed && { opacity: 0.85 }]}
       >
         <Text style={s.logoutText}>Logout</Text>
